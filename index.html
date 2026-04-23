@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salisbury Hand Carwash – Premium Car Care in Wiltshire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #0ea5e9;
+      --blue-d:  #0369a1;
+      --navy:    #0a0f1e;
+      --navy2:   #0f172a;
+      --card:    #141c2e;
+      --accent:  #38bdf8;
+      --gold:    #f59e0b;
+      --white:   #f8fafc;
+      --muted:   #94a3b8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(14,165,233,0.15);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 0.875rem;
+      font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--blue); color: #fff; border: none;
+      padding: .55rem 1.25rem; border-radius: 6px; font-weight: 600;
+      font-size: .875rem; cursor: pointer; text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--blue-d); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14,165,233,0.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%, rgba(56,189,248,0.1) 0%, transparent 60%),
+                  var(--navy);
+    }
+    /* animated water ripple rings */
+    .ripple {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(14,165,233,0.2);
+      animation: ripple-out 6s ease-out infinite;
+    }
+    .ripple:nth-child(1) { width: 300px; height: 300px; top: 50%; left: 50%; margin: -150px 0 0 -150px; animation-delay: 0s; }
+    .ripple:nth-child(2) { width: 500px; height: 500px; top: 50%; left: 50%; margin: -250px 0 0 -250px; animation-delay: 1.5s; }
+    .ripple:nth-child(3) { width: 700px; height: 700px; top: 50%; left: 50%; margin: -350px 0 0 -350px; animation-delay: 3s; }
+    @keyframes ripple-out {
+      0%   { transform: scale(.6); opacity: .8; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.3);
+      color: var(--accent); padding: .35rem 1rem; border-radius: 99px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge svg { width: 14px; height: 14px; fill: currentColor; }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      line-height: 1; letter-spacing: .02em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .5rem;
+    }
+    .hero h1 span { color: var(--blue); -webkit-text-fill-color: var(--blue); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--muted);
+      font-weight: 300; margin-bottom: 2.5rem; line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 600; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-d));
+      color: #fff; text-decoration: none; padding: .85rem 2.2rem;
+      border-radius: 8px; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 0 30px rgba(14,165,233,0.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(14,165,233,0.5); }
+    .btn-ghost {
+      background: transparent; color: var(--white); text-decoration: none;
+      padding: .85rem 2.2rem; border-radius: 8px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2); font-size: 1rem;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.4); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 4rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .2rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 1.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; color: var(--accent); font-size: .8rem;
+      font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.05; margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--navy2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid rgba(14,165,233,0.1);
+      border-radius: 14px; padding: 1.75rem;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: rgba(14,165,233,0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(14,165,233,0.12);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(14,165,233,0.1); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; font-size: 1.4rem;
+    }
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .service-card p { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── WHY US ── */
+    #why {
+      background: linear-gradient(135deg, rgba(14,165,233,0.06) 0%, transparent 60%), var(--navy);
+    }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; margin-top: 3rem;
+    }
+    @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .why-feature { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .why-dot {
+      flex-shrink: 0; width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-d));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .why-feature h4 { font-weight: 700; margin-bottom: .25rem; }
+    .why-feature p { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+    .why-visual {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: var(--card); border: 1px solid rgba(14,165,233,0.15);
+      padding: 2.5rem; text-align: center;
+    }
+    .car-svg { width: 100%; max-width: 360px; }
+    .shine-ring {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(1); }
+      50%       { opacity: 1;  transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--navy2); }
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: .6rem; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem; margin-top: 3rem;
+    }
+    .review-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px; padding: 1.75rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .review-card:hover { border-color: rgba(14,165,233,0.3); transform: translateY(-3px); }
+    .review-text { font-size: .95rem; line-height: 1.7; color: #cbd5e1; margin-bottom: 1rem; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: .75rem; }
+    .reviewer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-d));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem;
+    }
+    .reviewer-name { font-weight: 600; font-size: .875rem; }
+    .reviewer-label { font-size: .75rem; color: var(--muted); }
+    .rating-summary {
+      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+      background: var(--card); border: 1px solid rgba(14,165,233,0.15);
+      border-radius: 16px; padding: 2rem 2.5rem; margin-bottom: 3rem;
+    }
+    .rating-big {
+      font-family: 'Bebas Neue', sans-serif; font-size: 5rem;
+      color: var(--gold); line-height: 1;
+    }
+    .rating-meta { flex: 1; min-width: 180px; }
+    .rating-meta .stars { font-size: 1.4rem; }
+    .rating-meta p { color: var(--muted); font-size: .875rem; margin-top: .3rem; }
+
+    /* ── LOCATION ── */
+    #location { background: var(--navy); }
+    .location-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: start; margin-top: 3rem;
+    }
+    @media (max-width: 700px) { .location-grid { grid-template-columns: 1fr; } }
+    .info-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon {
+      width: 40px; height: 40px; background: rgba(14,165,233,0.1);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.1rem;
+    }
+    .info-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 700; }
+    .info-value { font-size: .95rem; color: var(--white); margin-top: .2rem; }
+    .info-value a { color: var(--accent); text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+    .map-frame {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(14,165,233,0.15);
+      background: var(--card); height: 360px;
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: none; filter: invert(90%) hue-rotate(180deg); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue-d), #0c1a3a);
+      border-top: 1px solid rgba(14,165,233,0.2);
+      border-bottom: 1px solid rgba(14,165,233,0.2);
+      text-align: center; padding: 5rem 1.5rem;
+    }
+    .cta-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: .75rem;
+    }
+    .cta-banner p { color: #bae6fd; margin-bottom: 2rem; font-size: 1.05rem; }
+    .cta-phone {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold); letter-spacing: .05em;
+      text-decoration: none; display: block; margin-bottom: 2rem;
+      transition: opacity .2s;
+    }
+    .cta-phone:hover { opacity: .8; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060b14; padding: 2.5rem 1.5rem;
+      text-align: center; color: var(--muted); font-size: .85rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Salisbury<span> Hand Carwash</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:07537897357">Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Best Car Wash in Wiltshire
+    </div>
+    <h1>Salisbury<br><span>Hand</span> Carwash</h1>
+    <p class="hero-sub">
+      <strong>Professional hand car washing</strong> with attention to detail.<br>
+      Serving Firsdown & Salisbury with pride since day one.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:07537897357" class="btn-primary">📞 Call to Book</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4.3★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">154</div>
+        <div class="stat-label">Happy Reviews</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Hand Washed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-desc">From a quick hand wash to a full detail — we take care of your vehicle inside and out.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🤲</div>
+        <h3>Hand Washing</h3>
+        <p>Careful hand wash using premium products — no brushes that scratch, just gentle expert hands.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✨</div>
+        <h3>Auto Detailing</h3>
+        <p>Full inside-out detailing for a showroom finish. We obsess over every inch of your vehicle.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧹</div>
+        <h3>Interior Vacuuming</h3>
+        <p>Deep vacuum of seats, carpets, mats and boot. Leave your car feeling brand new inside.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🪡</div>
+        <h3>Clay Bar Treatment</h3>
+        <p>Remove embedded contaminants that washing alone can't shift, restoring a glass-smooth finish.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🪞</div>
+        <h3>Polishing & Waxing</h3>
+        <p>Restore paintwork shine and protect with a premium wax coat that lasts for months.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <h3>Scratch Removal</h3>
+        <p>Light scratch and swirl mark removal to restore the original depth of your paintwork.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛞</div>
+        <h3>Wheel Cleaning</h3>
+        <p>Dedicated wheel and tyre cleaning to remove brake dust and grime for a brilliant finish.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚗</div>
+        <h3>Thorough Deep Clean</h3>
+        <p>Our most comprehensive package — everything from roof to sill, inside and out, top to bottom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="reveal">
+        <span class="section-tag">Why Choose Us</span>
+        <h2 class="section-title">The Salisbury Standard</h2>
+        <div class="why-feature">
+          <div class="why-dot">💧</div>
+          <div>
+            <h4>Genuine Hand Washing</h4>
+            <p>Every car is washed by hand — no automated machines, no corners cut. Your paintwork deserves the best.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-dot">💰</div>
+          <div>
+            <h4>Unbeatable Value</h4>
+            <p>Premium results at prices that are fair. Customers consistently praise our value for money.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-dot">😊</div>
+          <div>
+            <h4>Friendly, Welcoming Team</h4>
+            <p>A family feel with professional results. Our staff are known for being warm and helpful every visit.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-dot">📍</div>
+          <div>
+            <h4>Convenient Location</h4>
+            <p>Easily accessible on the A30 at Firsdown — right on the route into Salisbury.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual reveal">
+        <div class="shine-ring"></div>
+        <svg class="car-svg" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- car body -->
+          <rect x="20" y="52" width="160" height="32" rx="8" fill="#1e3a5f" stroke="#0ea5e9" stroke-width="1.5"/>
+          <!-- roof -->
+          <path d="M55 52 C60 30 140 30 145 52Z" fill="#1e3a5f" stroke="#0ea5e9" stroke-width="1.5"/>
+          <!-- windows -->
+          <path d="M62 50 C65 36 95 35 98 50Z" fill="#0ea5e9" opacity=".4"/>
+          <path d="M102 50 C105 35 135 36 138 50Z" fill="#0ea5e9" opacity=".4"/>
+          <!-- wheels -->
+          <circle cx="55"  cy="84" r="12" fill="#0a0f1e" stroke="#0ea5e9" stroke-width="2"/>
+          <circle cx="55"  cy="84" r="5"  fill="#0ea5e9" opacity=".6"/>
+          <circle cx="145" cy="84" r="12" fill="#0a0f1e" stroke="#0ea5e9" stroke-width="2"/>
+          <circle cx="145" cy="84" r="5"  fill="#0ea5e9" opacity=".6"/>
+          <!-- shine lines -->
+          <line x1="70" y1="54" x2="85" y2="42" stroke="#38bdf8" stroke-width="1" opacity=".5"/>
+          <line x1="85" y1="52" x2="100" y2="40" stroke="#38bdf8" stroke-width="1" opacity=".3"/>
+          <!-- water drops -->
+          <ellipse cx="30" cy="45" rx="3" ry="4" fill="#38bdf8" opacity=".7"/>
+          <ellipse cx="170" cy="50" rx="2.5" ry="3.5" fill="#38bdf8" opacity=".5"/>
+          <ellipse cx="100" cy="28" rx="2" ry="3" fill="#38bdf8" opacity=".6"/>
+        </svg>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:1.5rem;position:relative;z-index:1;">
+          Every wash done by hand, with care.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Customer Reviews</span>
+      <h2 class="section-title">What People Say</h2>
+    </div>
+    <div class="rating-summary reveal">
+      <div class="rating-big">4.3</div>
+      <div class="rating-meta">
+        <div class="stars">★★★★☆</div>
+        <p>Based on <strong style="color:#fff">154 Google Reviews</strong></p>
+        <p style="margin-top:.4rem;">Rated one of the best car washes in Wiltshire</p>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Friendly people, excellent service, always good prices. Best car wash in Wiltshire without a doubt!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">J</div>
+          <div>
+            <div class="reviewer-name">James T.</div>
+            <div class="reviewer-label">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Always nice work, good price, friendly staff!!! Won't go anywhere else for my car wash."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <div class="reviewer-name">Sarah M.</div>
+            <div class="reviewer-label">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Amazing value for money, very high standards of cleaning and customer service! Highly recommend."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <div class="reviewer-name">Robert K.</div>
+            <div class="reviewer-label">Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready for a Spotless Car?</h2>
+  <p>Give us a call or come visit us on the A30. Walk-ins welcome.</p>
+  <a class="cta-phone" href="tel:07537897357">07537 897357</a>
+  <div>
+    <a class="btn-primary" href="tel:07537897357">Call to Book Now</a>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Find Us</span>
+      <h2 class="section-title">Our Location</h2>
+      <p class="section-desc">Located on the A30 at Firsdown, just outside Salisbury — easy to find and easy to park.</p>
+    </div>
+    <div class="location-grid">
+      <div class="reveal">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">A30, Firsdown, Salisbury SP5 1ST</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value"><a href="tel:07537897357">07537 897357</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕗</div>
+          <div>
+            <div class="info-label">Opening Hours</div>
+            <div class="info-value">Opens 8:00 am daily</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">⭐</div>
+          <div>
+            <div class="info-label">Google Rating</div>
+            <div class="info-value">4.3 / 5 · 154 Reviews</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2490.0!2d-1.75!3d51.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4873a5b5b5b5b5b5%3A0x0!2sSalisbury+Hand+Carwash%2C+A30%2C+Firsdown%2C+Salisbury+SP5+1ST!5e0!3m2!1sen!2suk!4v1"
+          allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:.5rem;">
+    <strong style="color:#fff;">Salisbury Hand Carwash</strong> &nbsp;·&nbsp;
+    A30, Firsdown, Salisbury SP5 1ST &nbsp;·&nbsp;
+    <a href="tel:07537897357">07537 897357</a>
+  </p>
+  <p>&copy; 2025 Salisbury Hand Carwash. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
